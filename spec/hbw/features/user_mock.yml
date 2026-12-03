@@ -79,6 +79,7 @@ get:
               css_class: col-xs-12
               options:
               - name: doMagic
+                button_text: Do Magic
                 value: Do Magic
                 css_class: btn btn-success btn-lg
               - name: undo
@@ -113,6 +114,7 @@ get:
               css_class: col-xs-12
               options:
               - name: doMagic
+                button_text: Do Magic
                 value: Do Magic
                 css_class: btn btn-success btn-lg
               - name: undo
@@ -210,7 +212,11 @@ post:
             processDefinitionId: "testProcess:469:222222"
 
   task/111111/submit-form:
-    - params: "variables[homsOrderDataAddress][value]=test+address&variables[homsOrderDataBeginDate][value]=2016-09-30T11:52:20+00:00&variables[homsOrderDataEndDate][value]=2016-09-30T11:52:20+00:00&variables[homsOrderDataHomePlace][value]=test+home+place&variables[homsOrderDataRecommendation][value]=&variables[homsOrderDataSelect][value]=123456"
+    - params: "variables[homsOrderDataComment][value]=&variables[homsOrderDataDoMagic][value]=Do+Magic&variables[homsOrderWhatUser][value]="
+      response: [""]
+
+  task/111112/submit-form:
+    - params: "variables[homsOrderDataComment][value]=&variables[homsOrderDataDoMagic][value]=Do+Magic&variables[homsOrderWhatUser][value]=42"
       response: [""]
 
   variable-instance:

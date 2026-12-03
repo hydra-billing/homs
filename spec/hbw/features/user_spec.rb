@@ -5,7 +5,7 @@ feature 'Check user picker', js: true do
     set_camunda_api_mock_file('spec/hbw/features/user_mock.yml')
 
     user = FactoryBot.create(:user)
-    FactoryBot.create(:user, :john)
+    FactoryBot.create(:user, :john, id: 42)
 
     signin(user.email, user.password)
     expect(page).not_to have_content 'Sign in'
@@ -46,7 +46,7 @@ feature 'Check user picker', js: true do
     expect_widget_presence
   end
 
-  scenario 'select user for nullable field' do
+  scenario 'submit a cleared optional user' do
     click_on 'Orders'
     expect(page).to have_content 'Orders list'
     expect_widget_presence
@@ -63,10 +63,11 @@ feature 'Check user picker', js: true do
 
     r_select_clear_value('homsOrderWhatUser')
     ensure_r_select_is_empty('homsOrderWhatUser')
-    expect_widget_presence
+
+    submit_user_form('111111')
   end
 
-  scenario 'select user for required field' do
+  scenario 'submit a selected user' do
     click_on 'Orders'
     expect(page).to have_content 'Orders list'
     expect_widget_presence
@@ -81,6 +82,15 @@ feature 'Check user picker', js: true do
     set_r_select_lookup_option('homsOrderWhatUser', 'John Doe')
     expect(r_select_single_value('homsOrderWhatUser')[:label]).to eq('John Doe')
     ensure_r_select_unclearable('homsOrderWhatUser')
-    expect_widget_presence
+
+    submit_user_form('111112')
+  end
+
+  def submit_user_form(task_id)
+    click_and_wait 'Do Magic'
+
+    url = URI.join(page.current_url, "/widget/tasks/#{task_id}/form").to_s
+    status = page.evaluate_script('performance.getEntriesByName(arguments[0]).at(-1)?.responseStatus', url)
+    expect(status).to eq(204)
   end
 end
