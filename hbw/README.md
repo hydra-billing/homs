@@ -32,3 +32,9 @@ You need to proxy these requests in your application to homs using basic authori
 * `user_identifier` (email of user in homs);
 * `entity_type` (in your configuration file);
 * `entity_code` (in your configuration file).
+
+The widget sends the `X-Requested-By: hbw` header with every request. Your proxy has to:
+* refuse with `403` a POST, PUT, PATCH or DELETE without this header or with a `Sec-Fetch-Site` other than `same-origin` or `none`;
+* not answer a CORS preflight with `Access-Control-Allow-*` headers.
+
+Otherwise a page of another site could send an unsafe request on behalf of the user.
