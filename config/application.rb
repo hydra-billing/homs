@@ -46,6 +46,10 @@ module HOMS
 
     config.allow_concurrency = true
 
+    # Kills a worker whose request runs too long (the watcher thread is started in config/puma/production.rb)
+    require Rails.root.join('lib/request_watchdog')
+    config.middleware.insert_before 0, RequestWatchdog
+
     config.action_controller.permit_all_parameters = true
 
     config.action_controller.per_form_csrf_tokens = true
