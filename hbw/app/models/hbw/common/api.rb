@@ -1,6 +1,5 @@
 require 'dry-effects'
 require 'faraday/detailed_logger'
-require 'faraday_middleware'
 require 'settings'
 
 module HBW
