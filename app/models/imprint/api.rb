@@ -1,5 +1,4 @@
 require 'faraday/detailed_logger'
-require 'faraday_middleware'
 require 'settings'
 
 module Imprint

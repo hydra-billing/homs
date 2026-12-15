@@ -23,8 +23,7 @@ Gem::Specification.new do |s|
   s.add_dependency 'activerecord', "~> #{rails_version}"
   s.add_dependency 'activesupport', "~> #{rails_version}"
   s.add_dependency 'coffee-rails'
-  s.add_dependency 'faraday'
+  s.add_dependency 'faraday', '~> 2.0'
   s.add_dependency 'faraday-detailed_logger'
-  s.add_dependency 'faraday_middleware'
   s.add_dependency 'railties', "~> #{rails_version}"
 end
