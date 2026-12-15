@@ -30,6 +30,7 @@ gem 'minipack'
 gem 'momentjs-rails', '>= 2.9.0'
 gem 'pg', '1.5'
 gem 'pry-rails'
+gem 'puma', '~> 8.1.4'
 gem 'rack', '~> 2.2.3'
 
 %w[
@@ -72,14 +73,6 @@ group :development, :test, :staging do
   gem 'rubocop'
   gem 'spring'
   gem 'translit'
-end
-
-group :development, :test do
-  gem 'puma'
-end
-
-group :production, :staging do
-  gem 'unicorn'
 end
 
 group :test do

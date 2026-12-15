@@ -280,7 +280,6 @@ GEM
       activerecord
       kaminari-core (= 1.3.3)
     kaminari-core (1.3.3)
-    kgio (2.11.4)
     kramdown (2.5.2)
       rexml (>= 3.4.4)
     language_server-protocol (3.17.0.6)
@@ -345,7 +344,7 @@ GEM
     pry-rails (0.3.11)
       pry (>= 0.13.0)
     public_suffix (7.0.5)
-    puma (8.0.2)
+    puma (8.1.4)
       nio4r (~> 2.0)
     racc (1.8.1)
     rack (2.2.25)
@@ -375,7 +374,6 @@ GEM
       tsort (>= 0.2)
       zeitwerk (~> 2.6)
     rainbow (3.1.1)
-    raindrops (0.20.1)
     rake (13.4.2)
     rbs (4.2.0)
       logger
@@ -476,9 +474,6 @@ GEM
     unicode-display_width (3.3.0)
       unicode-emoji (~> 4.3)
     unicode-emoji (4.3.0)
-    unicorn (6.1.0)
-      kgio (~> 2.6)
-      raindrops (~> 0.7)
     uri (1.1.3)
     useragent (0.16.11)
     warden (1.2.9)
@@ -546,7 +541,7 @@ DEPENDENCIES
   pg (= 1.5)
   pry-byebug
   pry-rails
-  puma
+  puma (~> 8.1.4)
   rack (~> 2.2.3)
   rails_layout
   railties (~> 7.2.4)
@@ -567,7 +562,6 @@ DEPENDENCIES
   sprockets-rails
   temping
   translit
-  unicorn
 
 RUBY VERSION
    ruby 3.4.12p148
