@@ -6,7 +6,7 @@ module CustomFields
       end
 
       def validate_value(attribute_name, value)
-        JSON.parse(value) if value.present?
+        JSON.parse(value, allow_duplicate_key: true, allow_comments: true) if value.present?
       rescue JSON::ParserError => _e
         errors[attribute_name] << t(:incorrect_format,
                                     attribute_name:,

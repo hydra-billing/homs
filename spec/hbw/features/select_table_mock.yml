@@ -438,7 +438,7 @@ post:
             processDefinitionId: "testProcess:469:222225"
 
   task/111112/submit-form:
-    - params: "variables[emptyDefaultParam][value]=&variables[notEmptyDefaultParam][value]=321"
+    - params: "variables[emptyDefaultParam][value]&variables[notEmptyDefaultParam][value]=321"
       response: [""]
   task/111113/submit-form:
     - params: 'variables[emptyDefaultParam][value]=[]&variables[notEmptyDefaultParam][value]=["321"]'

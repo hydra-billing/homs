@@ -212,7 +212,7 @@ post:
             processDefinitionId: "testProcess:469:222222"
 
   task/111111/submit-form:
-    - params: "variables[homsOrderDataComment][value]=&variables[homsOrderDataDoMagic][value]=Do+Magic&variables[homsOrderWhatUser][value]="
+    - params: "variables[homsOrderDataComment][value]=&variables[homsOrderDataDoMagic][value]=Do+Magic&variables[homsOrderWhatUser][value]"
       response: [""]
 
   task/111112/submit-form:

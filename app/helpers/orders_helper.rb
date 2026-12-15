@@ -44,7 +44,7 @@ module OrdersHelper
 
   def prettify_json(value)
     if value.present?
-      parsed_value = JSON.parse(value)
+      parsed_value = JSON.parse(value, allow_duplicate_key: true, allow_comments: true)
       if FILE_LIST_SCHEMA.(file_list: parsed_value).success?
         render partial: 'orders/file_list', locals: {files: parsed_value}
       else
@@ -106,7 +106,7 @@ module OrdersHelper
         fields[key] = format_custom_field(value, fields_definition[key]['type'])
       end
 
-      static_fields.merge(custom_fields)
+      static_fields.merge(custom_fields.symbolize_keys)
     end
   end
 

@@ -26,7 +26,7 @@ class Order < ActiveRecord::Base
           {field:, from:, to:})
   }
 
-  enum state: %i(to_execute in_progress done)
+  enum :state, %i(to_execute in_progress done)
 
   def user_full_name
     user ? user.full_name : ''
@@ -50,7 +50,7 @@ class Order < ActiveRecord::Base
 
   def data=(hash)
     initialize_fields if data.nil?
-    self[:data] = data.merge(hash)
+    self[:data] = data.merge(hash).stringify_keys
   end
 
   private

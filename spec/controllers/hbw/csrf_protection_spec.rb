@@ -32,7 +32,7 @@ describe 'HBW CSRF protection', type: :request do
     it 'rejects a mutating request without a CSRF token' do
       post '/widget/buttons', params: button_params
 
-      expect(response).to have_http_status(:unprocessable_entity)
+      expect(response).to have_http_status(:unprocessable_content)
     end
 
     it 'accepts a mutating request with the CSRF token from the page meta tag' do

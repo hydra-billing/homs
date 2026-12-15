@@ -13,7 +13,7 @@ module API
       if resource_get.save
         render :show, status: :created
       else
-        render json: resource_get.errors, status: :unprocessable_entity
+        render json: resource_get.errors, status: :unprocessable_content
       end
     end
 
@@ -40,7 +40,7 @@ module API
       if resource_get.update(resource_params)
         render :show
       else
-        render json: resource_get.errors, status: :unprocessable_entity
+        render json: resource_get.errors, status: :unprocessable_content
       end
     end
 
@@ -59,7 +59,7 @@ module API
     end
 
     def record_invalid
-      head :unprocessable_entity
+      head :unprocessable_content
     end
 
     def bad_request

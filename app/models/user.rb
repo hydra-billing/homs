@@ -5,7 +5,7 @@ class User < ActiveRecord::Base
     end
 
     def lookup(query, limit = 10)
-      s = query.mb_chars.downcase.to_s
+      s = query.downcase
 
       where(<<-SQL, *(["%#{s}%"] * 3))
         lower(name) like ?
