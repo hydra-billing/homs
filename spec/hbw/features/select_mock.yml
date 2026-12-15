@@ -645,7 +645,7 @@ post:
     - params: "variables[homsOrderDataSelect][value]=[\"125342501\"]"
       response: [""]
   task/11119/submit-form:
-    - params: "variables[homsOrderDataSelect][value]="
+    - params: "variables[homsOrderDataSelect][value]"
       response: [""]
   task/111110/submit-form:
     - params: "variables[homsOrderDataSelect][value]=123"

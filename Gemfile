@@ -2,7 +2,7 @@ source 'https://rubygems.org'
 
 ruby '3.4.12'
 
-rails_version = '~> 7.2.4'
+rails_version = '~> 8.1.4'
 
 gem 'apitome'
 gem 'aws-sdk-s3'
@@ -22,8 +22,6 @@ gem 'hbw', path: File.join(File.dirname(__FILE__), 'hbw')
 gem 'hydra-keycloak-client'
 gem 'i18n-js'
 gem 'jbuilder'
-# faraday 1.x passes parser options to JSON.parse positionally, json 3 takes keywords only
-gem 'json', '< 3'
 gem 'jwt'
 gem 'kaminari'
 gem 'minipack'
@@ -31,7 +29,7 @@ gem 'momentjs-rails', '>= 2.9.0'
 gem 'pg', '1.5'
 gem 'pry-rails'
 gem 'puma', '~> 8.1.4'
-gem 'rack', '~> 2.2.3'
+gem 'rack', '~> 3.2'
 
 %w[
   actioncable
@@ -43,10 +41,10 @@ gem 'rack', '~> 2.2.3'
   railties
 ].each { |gem| gem gem, rails_version }
 
-gem 'connection_pool', '~> 2.4'
-gem 'redis', '~> 4'
+gem 'connection_pool', '~> 3.0'
+gem 'redis', '~> 6.0'
 gem 'simple_form'
-gem 'sprockets', '~> 3.7'
+gem 'sprockets', '~> 4.2'
 gem 'sprockets-rails'
 
 group :oracle do
@@ -66,7 +64,7 @@ group :development, :test, :staging do
   gem 'factory_bot_rails'
   gem 'faker'
   gem 'pry-byebug'
-  gem 'rspec_api_documentation', git: 'https://github.com/hydra-billing/rspec_api_documentation'
+  gem 'rspec_api_documentation', git: 'https://github.com/zipmark/rspec_api_documentation', branch: 'master'
   gem 'rspec_junit_formatter'
   gem 'rspec-mocks'
   gem 'rspec-rails'

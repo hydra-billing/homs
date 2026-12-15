@@ -44,6 +44,38 @@ module CustomFields
           it_behaves_like 'has no errors'
         end
       end
+
+      context 'JSON value with a duplicate key validation' do
+        let(:options) { {} }
+        let(:value) { '{"a":1,"a":2}' }
+        it_behaves_like 'a CustomFields::Base descendant' do
+          it_behaves_like 'has no errors'
+        end
+      end
+
+      context 'JSON value with a comment validation' do
+        let(:options) { {} }
+        let(:value) { '{"a":1 /* comment */}' }
+        it_behaves_like 'a CustomFields::Base descendant' do
+          it_behaves_like 'has no errors'
+        end
+      end
+
+      context 'Malformed JSON value validation' do
+        let(:options) { {} }
+        let(:value) { '{"a":' }
+        it_behaves_like 'a CustomFields::Base descendant' do
+          it_behaves_like 'has validate value errors' do
+            let(:errors) do
+              {
+                'my_json' => [
+                  'Attribute my_json has invalid value {"a":. Not a valid JSON.'
+                ]
+              }
+            end
+          end
+        end
+      end
     end
   end
 end

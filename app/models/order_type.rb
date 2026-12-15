@@ -1,7 +1,7 @@
 class OrderType < ActiveRecord::Base
   class << self
     def lookup(query)
-      s = query.mb_chars.downcase.to_s
+      s = query.downcase
 
       active.where('lower(name) like ?', "%#{s}%")
             .select('id, name')

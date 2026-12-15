@@ -29,10 +29,10 @@ module HBW
       end
 
       def users_lookup(pattern)
-        d_pattern = pattern.mb_chars.downcase.to_s
+        d_pattern = pattern.downcase
 
         users.select do |user|
-          user.values.find { |v| v.mb_chars.downcase.include?(d_pattern) }
+          user.values.find { |v| v.downcase.include?(d_pattern) }
         end
       end
 

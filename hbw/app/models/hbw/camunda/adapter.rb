@@ -43,10 +43,10 @@ module HBW
 
       def get_variables(user, entity_class, entity_code, initial_variables)
         {
-          :initiator                    => {value: user.id,     type: :string},
-          :initiatorEmail               => {value: user.email,  type: :string},
-          entity_code_key(entity_class) => {value: entity_code, type: :string}
-        }.merge(initial_variables)
+          'initiator'                        => {value: user.id,     type: :string},
+          'initiatorEmail'                   => {value: user.email,  type: :string},
+          entity_code_key(entity_class).to_s => {value: entity_code, type: :string}
+        }.merge(initial_variables.to_h.transform_keys(&:to_s))
       end
 
       def process_definition_for_key_like(key)
