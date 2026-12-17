@@ -15,6 +15,7 @@ ru:
     field_not_defined_in_bp: Поле с именем %{field_name} отсутствует в переменных бизнес-процесса
     cannot_obtain_available_actions: Не удалось получить список доступных действий
     cannot_start_process: Не удалось начать процесс
+    cannot_save_form: Не удалось сохранить форму
     file_list_name_empty: Поле %{field_name} не должно содержать пустой параметр «file_list_name»
     file_list_name_not_matched: В форме отсутствует поле типа «file_list» и имени «%{file_list_name}»
     field_is_required: Обязательное поле
