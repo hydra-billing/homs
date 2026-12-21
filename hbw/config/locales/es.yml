@@ -15,6 +15,7 @@ es:
     field_not_defined_in_bp: El campo con el nombre %{field_name} no está definido en las variables de proceso de negocio
     cannot_obtain_available_actions: No se pueden obtener acciones disponibles
     cannot_start_process: No se puede iniciar el proceso
+    cannot_save_form: No se puede guardar el formulario
     file_list_name_empty: El campo %{field_name} debe tener el parámetro "file_list_name" no vacío
     file_list_name_not_matched: Al formulario le falta un campo con tipo "file_list" y nombre "%{file_list_name}"
     field_is_required: Campo obligatorio

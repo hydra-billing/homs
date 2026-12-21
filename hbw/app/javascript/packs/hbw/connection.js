@@ -1,5 +1,9 @@
 import qs from 'qs';
 
+// Proxies of the host applications refuse an unsafe request without it: a page of another site
+// cannot add a header of its own to a cross-site request without a CORS preflight, which they do not answer.
+const REQUESTED_BY = { 'X-Requested-By': 'hbw' };
+
 export default class Connection {
   constructor (options) {
     this.options = options;
@@ -28,7 +32,7 @@ export default class Connection {
         payload: this.options.payload
       });
 
-      return fetch(url.href);
+      return fetch(url.href, { headers: REQUESTED_BY });
     } else {
       // Mutating requests from a same-origin page (widget embedded into HOMS UI)
       // are subject to Rails CSRF protection; the token comes from the layout's
@@ -40,6 +44,7 @@ export default class Connection {
       return fetch(opts.url, {
         ...opts,
         headers: {
+          ...REQUESTED_BY,
           ...(csrfMeta ? { 'X-CSRF-Token': csrfMeta.content } : {}),
           ...opts.headers
         },

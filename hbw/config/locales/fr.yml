@@ -15,6 +15,7 @@ fr:
     field_not_defined_in_bp: Le champ portant le nom %{field_name} n'est pas défini dans les variables BP
     cannot_obtain_available_actions: Impossibilité d'obtenir les actions disponibles
     cannot_start_process: Impossible de démarrer le processus
+    cannot_save_form: Impossible d'enregistrer le formulaire
     file_list_name_empty: Le champ %{field_name} doit avoir un paramètre "file_list_name" non vide
     file_list_name_not_matched: Il manque au formulaire un champ de type "file_list" et de nom "%{file_list_name}"
     field_is_required: Le champ est obligatoire
