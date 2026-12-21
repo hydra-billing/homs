@@ -1,3 +1,14 @@
+v2.8.20 [Unreleased]
+-------------------
+### Breaking changes
+- [#822](https://github.com/hydra-billing/homs/pull/822) The Widget sends the `X-Requested-By: hbw` header with every request and starts the business process of `autorunProcessKey` with `POST /widget/buttons`.
+
+  `GET /widget/buttons` no longer starts a business process: `autorun_process_key` there is ignored with a warning in the log.
+
+  A proxy of a host application may refuse a `POST`, `PUT`, `PATCH` or `DELETE` of the Widget without this header with `403`, see the [HBW integration guide](https://github.com/hydra-billing/homs/blob/master/hbw/README.md). Update HOMS before such proxies or together with them.
+
+  After the update users have to reload the pages with the Widget with the browser cache cleared: `assets/hbw.js` has no version in its name, so a browser may keep the old file. The old Widget does not start a business process automatically, and a proxy that checks the header refuses its form submits.
+
 v2.8.16 [2025-11-11]
 -------------------
 ### Bugfixes

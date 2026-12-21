@@ -17,7 +17,7 @@ modulejs.define(
       taskId, task, entityClassCode, guid, trigger, bind, collapsed: initiallyCollapsed
     }) => {
       const { request, serverURL } = useContext(ConnectionContext);
-      const { translateBP } = useContext(TranslationContext);
+      const { translate: t, translateBP } = useContext(TranslationContext);
 
       const [error, setError] = useState(null);
       const [collapsed, setCollapsed] = useState(initiallyCollapsed || false);
@@ -40,7 +40,12 @@ modulejs.define(
 
       const submitForm = (variables) => {
         saveForm(variables)
-          .then(() => {
+          .then((response) => {
+            // fetch does not reject on an error status, such as 403 of a proxy that refused the request
+            if (!response.ok) {
+              throw response;
+            }
+
             setError(null);
             trigger('hbw:form-submitted', task);
           })
@@ -89,19 +94,20 @@ modulejs.define(
 
       const renderForm = () => {
         if (task.form !== undefined) {
-          if (error) {
-            return <Error error={error}/>;
-          } else {
-            const opts = {
-              task,
-              error,
-              id:            guid,
-              variables:     formVariablesFromTask(task),
-              taskVariables: task.form.variables
-            };
+          const opts = {
+            task,
+            error,
+            id:            guid,
+            variables:     formVariablesFromTask(task),
+            taskVariables: task.form.variables
+          };
 
-            return <Form {...opts}/>;
-          }
+          // The form stays, so that the user can submit it again
+          return <>
+            {error && <Error errorHeader={t('errors.cannot_save_form')}
+                             errorBody={error.status ? `${error.status} ${error.statusText}` : String(error)} />}
+            <Form {...opts} />
+          </>;
         } else {
           return <div className="hbw-spinner"><Pending /></div>;
         }

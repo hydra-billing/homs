@@ -38,16 +38,24 @@ modulejs.define(
         };
 
         const data = {
-          entity_code:         entityCode,
-          entity_type:         entityTypeCode,
-          entity_class:        entityClassCode,
-          autorun_process_key: autorunProcessKey
+          entity_code:  entityCode,
+          entity_type:  entityTypeCode,
+          entity_class: entityClassCode
         };
 
+        // Autorun starts the process, so it goes with POST: proxies of the host applications check only
+        // unsafe methods, and a GET could be sent by a page of another site
+        const opts = autorunProcessKey
+          ? {
+            method:  'POST',
+            headers: { 'Content-Type': 'application/json' },
+            data:    { ...data, autorun_process_key: autorunProcessKey }
+          }
+          : { method: 'GET', data };
+
         const { bp_running, buttons: fetchedButtons } = await safeRequest({
-          url:    buttonsURL,
-          method: 'GET',
-          data
+          url: buttonsURL,
+          ...opts
         }).then(response => response.json())
           .catch((error) => {
             setFetchError(error);
