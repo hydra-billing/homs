@@ -31,6 +31,9 @@ ru:
         json_parser_error: Ошибка при разборе ответа от сервера аутентификации и авторизации
         redis_unavailable: Ошибка доступа к redis во время аутентификации
         memcached_unavailable: Ошибка доступа к memcached во время аутентификации
+        invalid_state: Не удалось подтвердить попытку входа через SSO, повторите вход
+        login_attempt_not_found: Время на вход через SSO истекло, повторите вход
+        invalid_nonce: Ответ сервера аутентификации и авторизации относится к другой попытке входа, повторите вход
         user_attributes_error: 'Некорректно заданы атрибуты пользователя: %{message}'
     mailer:
       confirmation_instructions:
