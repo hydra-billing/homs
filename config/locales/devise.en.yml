@@ -31,6 +31,9 @@ en:
         json_parser_error: Failed to parse response from authentication and authorization server
         redis_unavailable: Error accessing redis during authentication
         memcached_unavailable: Error accessing memcached during authentication
+        invalid_state: Failed to confirm the SSO login attempt, please log in again
+        login_attempt_not_found: The time for the SSO login has expired, please log in again
+        invalid_nonce: The response of the authentication and authorization server belongs to another login attempt, please log in again
         user_attributes_error: 'Invalid user attributes: %{message}'
     mailer:
       confirmation_instructions:

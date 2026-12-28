@@ -260,13 +260,13 @@ GEM
       haml (>= 4.0)
       nokogiri (>= 1.6.0)
       ruby_parser (~> 3.5)
-    hydra-keycloak-client (0.2.0)
+    hydra-keycloak-client (0.3.0)
       dry-auto_inject
       dry-container
       dry-monads
       dry-schema
       dry-struct
-      jwt
+      jwt (>= 2.10)
     i18n (1.14.8)
       concurrent-ruby (~> 1.0)
     i18n-js (4.2.4)
