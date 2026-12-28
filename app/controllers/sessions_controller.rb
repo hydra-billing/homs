@@ -38,11 +38,21 @@ class SessionsController < Devise::SessionsController
   end
 
   def redirect_to_keycloak
-    redirect_to keycloak_client.auth_url
+    keycloak_client.auth_url.either(
+      lambda do |login|
+        # The state of the login this browser started, kept until Keycloak calls back
+        session[:sso_login_state] = login[:state]
+        redirect_to login[:url]
+      end,
+      lambda do |error|
+        flash[:error] = render_sso_error(error)
+        redirect_to new_user_session_url
+      end
+    )
   end
 
   def authenticate_by_keycloak
-    result = get_user(params[:code])
+    result = get_user(params[:code], params[:state], session.delete(:sso_login_state))
 
     if result.success?
       handle_successful_keycloak_auth(result.value!)
@@ -51,8 +61,8 @@ class SessionsController < Devise::SessionsController
     end
   end
 
-  def get_user(auth_code)
-    session_state = yield keycloak_client.authenticate!(auth_code)
+  def get_user(auth_code, state, expected_state)
+    session_state = yield keycloak_client.authenticate!(auth_code, state:, expected_state:)
     user = yield keycloak_user(session_state)
 
     cookies['session_state'] = {value: session_state, httponly: true}
