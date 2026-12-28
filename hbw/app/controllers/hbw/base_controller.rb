@@ -40,10 +40,6 @@ module HBW
       user_identifier || current_user.email
     end
 
-    def token_user_identifier
-      ::Hydra::Keycloak::Token.new(@access_token)['preferred_username'] if @access_token
-    end
-
     private
 
     def start
@@ -65,7 +61,17 @@ module HBW
     end
 
     def get_access_token
-      @access_token = token_from_headers || local_token || service_user_token
+      @access_token = verified_token_from_headers || local_token || service_user_token
+    end
+
+    # A request with a session is not introspected, so its Bearer token is checked here before it goes on to the BPM
+    def verified_token_from_headers
+      token = token_from_headers
+      return if token.nil?
+
+      raise(Unauthorized) if HOMS.container[:keycloak_client].verify_token(token).failure?
+
+      token
     end
 
     def token_from_headers
