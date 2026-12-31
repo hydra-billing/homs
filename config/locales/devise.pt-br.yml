@@ -1,4 +1,9 @@
 pt-br:
+  devise:
+    sessions:
+      signed_in: ''
+      signed_out: ''
+      already_signed_out: ''
   errors:
     messages:
       not_saved:

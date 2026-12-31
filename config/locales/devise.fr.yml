@@ -56,6 +56,10 @@ fr:
       signed_up_but_unconfirmed: Un message contenant un lien de confirmation a été envoyé à votre adresse électronique. Veuillez suivre le lien pour activer votre compte.
       update_needs_confirmation: Vous avez mis à jour votre compte avec succès, mais nous devons vérifier votre nouvelle adresse électronique. Veuillez vérifier votre courrier électronique et suivre le lien de confirmation pour confirmer votre nouvelle adresse électronique.
       updated: Votre compte a été mis à jour avec succès.
+    sessions:
+      signed_in: ''
+      signed_out: ''
+      already_signed_out: ''
     unlocks:
       send_instructions: Vous recevrez dans quelques minutes un courriel contenant des instructions sur la manière de déverrouiller votre compte.
       send_paranoid_instructions: Si votre compte existe, vous recevrez dans quelques minutes un courriel contenant des instructions sur la manière de le déverrouiller.
